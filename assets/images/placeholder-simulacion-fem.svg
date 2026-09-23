@@ -1,0 +1,147 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" width="100%" height="100%">
+  <defs>
+    <linearGradient id="femGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#3b82f6"/>
+      <stop offset="30%" stop-color="#06b6d4"/>
+      <stop offset="60%" stop-color="#10b981"/>
+      <stop offset="80%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#ef4444"/>
+    </linearGradient>
+    <linearGradient id="pipeStress" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#3b82f6"/>
+      <stop offset="65%" stop-color="#10b981"/>
+      <stop offset="90%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#ef4444"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="700" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+
+  <!-- Top bar / Title -->
+  <rect x="0" y="0" width="1200" height="52" rx="8" fill="#0f172a"/>
+  <rect x="0" y="44" width="1200" height="8" fill="#0f172a"/>
+  <circle cx="28" cy="26" r="6" fill="#ef4444"/>
+  <circle cx="48" cy="26" r="6" fill="#f59e0b"/>
+  <circle cx="68" cy="26" r="6" fill="#10b981"/>
+  <text x="100" y="31" fill="#f8fafc" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="14" font-weight="600" letter-spacing="0.5">3EG COMPUTATIONAL LAB // SIMULACIÓN AVANZADA F.E.M. (ELEMENTOS FINITOS) &amp; C.F.D.</text>
+  <rect x="1000" y="14" width="170" height="24" rx="4" fill="#1e293b"/>
+  <text x="1085" y="30" text-anchor="middle" fill="#38bdf8" font-family="monospace" font-size="11" font-weight="700">ANSYS / OPENFOAM</text>
+
+  <!-- Left Sidebar / Capabilities -->
+  <rect x="0" y="52" width="240" height="648" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="24" y="90" fill="#64748b" font-family="monospace" font-size="11" font-weight="700" letter-spacing="1">CAMPOS DE ANÁLISIS</text>
+  
+  <rect x="14" y="105" width="212" height="36" rx="6" fill="#e0f2fe" stroke="#0284c7" stroke-width="1"/>
+  <text x="28" y="128" fill="#0369a1" font-family="-apple-system, sans-serif" font-size="13" font-weight="600"> Tensión Estructural (FEA)</text>
+
+  <rect x="14" y="150" width="212" height="36" rx="6" fill="#f8fafc" stroke="#f1f5f9" stroke-width="1"/>
+  <text x="28" y="173" fill="#475569" font-family="-apple-system, sans-serif" font-size="13"> Dinámica de Fluidos (CFD)</text>
+
+  <rect x="14" y="195" width="212" height="36" rx="6" fill="#f8fafc" stroke="#f1f5f9" stroke-width="1"/>
+  <text x="28" y="218" fill="#475569" font-family="-apple-system, sans-serif" font-size="13"> Pipe Stress Analysis</text>
+
+  <rect x="14" y="240" width="212" height="36" rx="6" fill="#f8fafc" stroke="#f1f5f9" stroke-width="1"/>
+  <text x="28" y="263" fill="#475569" font-family="-apple-system, sans-serif" font-size="13"> Transferencia de Calor</text>
+
+  <rect x="14" y="285" width="212" height="36" rx="6" fill="#f8fafc" stroke="#f1f5f9" stroke-width="1"/>
+  <text x="28" y="308" fill="#475569" font-family="-apple-system, sans-serif" font-size="13"> Análisis No Lineal / Pandeo</text>
+
+  <!-- Convergence Criteria Module -->
+  <rect x="14" y="525" width="212" height="150" rx="6" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="24" y="552" fill="#0f172a" font-family="monospace" font-size="11" font-weight="700">CRITERIO DE CONVERGENCIA</text>
+  <text x="24" y="576" fill="#475569" font-family="-apple-system, sans-serif" font-size="11">• Residual RMS: < 10⁻⁵</text>
+  <text x="24" y="598" fill="#475569" font-family="-apple-system, sans-serif" font-size="11">• Malla: 480k elementos</text>
+  <rect x="24" y="618" width="190" height="24" rx="4" fill="#f0fdf4" stroke="#bbf7d0" stroke-width="1"/>
+  <text x="119" y="634" text-anchor="middle" fill="#15803d" font-family="monospace" font-size="10" font-weight="700">CONVERGENCIA VERIFICADA</text>
+
+  <!-- Main Visual Area -->
+  <rect x="260" y="70" width="915" height="605" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+
+  <!-- Left: FEA Stress Analysis Model (Elbow pipe with stress concentration) -->
+  <g transform="translate(300, 110)">
+    <text x="0" y="0" fill="#0f172a" font-family="-apple-system, sans-serif" font-size="14" font-weight="700">ANÁLISIS DE ESFUERZOS DE VON MISES // CODO REDUCTOR</text>
+    <text x="0" y="18" fill="#64748b" font-family="monospace" font-size="11">MALLA FINITA TETRAÉDRICA CON CONVERGENCIA VERIFICADA</text>
+
+    <!-- Mesh wireframe & stress map -->
+    <path d="M 60 70 L 160 70 A 180 180 0 0 1 340 250 L 340 350 L 260 350 A 100 100 0 0 0 160 150 L 60 150 Z" fill="url(#pipeStress)" stroke="#1e293b" stroke-width="1.5"/>
+
+    <!-- Mesh lines on pipe -->
+    <path d="M 110 70 L 110 150 M 160 70 L 160 150 M 200 90 L 180 170 M 240 120 L 205 195 M 280 160 L 230 220 M 310 210 L 250 255 M 340 270 L 260 270 M 340 310 L 260 310" stroke="#ffffff" stroke-width="1" stroke-opacity="0.6"/>
+    
+    <path d="M 80 110 L 160 110 A 140 140 0 0 1 300 250 L 300 330" stroke="#ffffff" stroke-width="1" stroke-opacity="0.6" fill="none"/>
+
+    <!-- Stress Concentration Callout (Red area) -->
+    <circle cx="255" cy="185" r="30" fill="#ef4444" opacity="0.3"/>
+    <circle cx="255" cy="185" r="8" fill="#ef4444" stroke="#ffffff" stroke-width="2"/>
+    <line x1="255" y1="185" x2="380" y2="120" stroke="#0f172a" stroke-width="1.5"/>
+    <rect x="380" y="95" width="180" height="50" rx="4" fill="#0f172a"/>
+    <text x="390" y="115" fill="#ef4444" font-family="monospace" font-size="11" font-weight="700">PUNTO CRÍTICO</text>
+    <text x="390" y="132" fill="#ffffff" font-family="monospace" font-size="10">σ_max = 245.8 MPa</text>
+
+    <!-- Boundary condition / loads symbols -->
+    <!-- Fixed support -->
+    <g transform="translate(60, 60)">
+      <line x1="0" y1="0" x2="0" y2="100" stroke="#64748b" stroke-width="3"/>
+      <polygon points="0,20 -15,10 -15,30" fill="#64748b"/>
+      <polygon points="0,50 -15,40 -15,60" fill="#64748b"/>
+      <polygon points="0,80 -15,70 -15,90" fill="#64748b"/>
+      <text x="-22" y="55" text-anchor="end" fill="#64748b" font-family="monospace" font-size="10">EMPOTRADO</text>
+    </g>
+
+    <!-- Pressure arrows -->
+    <g transform="translate(260, 370)">
+      <line x1="40" y1="0" x2="40" y2="-20" stroke="#0284c7" stroke-width="2"/>
+      <polygon points="40,-20 35,-10 45,-10" fill="#0284c7"/>
+      <text x="40" y="20" text-anchor="middle" fill="#0284c7" font-family="monospace" font-size="10">P_int = 15 bar</text>
+    </g>
+
+    <!-- Legend bar for Von Mises Stress -->
+    <g transform="translate(0, 410)">
+      <text x="0" y="0" fill="#0f172a" font-family="monospace" font-size="11" font-weight="700">Von Mises Stress (MPa)</text>
+      <rect x="0" y="10" width="400" height="16" rx="3" fill="url(#femGrad)"/>
+      <text x="0" y="40" fill="#64748b" font-family="monospace" font-size="10">20.0</text>
+      <text x="100" y="40" fill="#64748b" font-family="monospace" font-size="10">80.0</text>
+      <text x="200" y="40" fill="#64748b" font-family="monospace" font-size="10">140.0</text>
+      <text x="300" y="40" fill="#64748b" font-family="monospace" font-size="10">200.0</text>
+      <text x="375" y="40" fill="#ef4444" font-family="monospace" font-size="10" font-weight="700">260.0 (Yield)</text>
+    </g>
+  </g>
+
+  <!-- Right: CFD Streamlines in Manifold / Valve -->
+  <g transform="translate(770, 110)">
+    <text x="0" y="0" fill="#0f172a" font-family="-apple-system, sans-serif" font-size="14" font-weight="700">DINÁMICA DE FLUIDOS CFD // FLUJO</text>
+    <text x="0" y="18" fill="#64748b" font-family="monospace" font-size="11">TRAYECTORIAS Y CAÍDA DE PRESIÓN (ΔP)</text>
+
+    <!-- Pipe contour -->
+    <rect x="0" y="50" width="370" height="180" rx="6" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5"/>
+    
+    <!-- Orifice / restriction -->
+    <rect x="160" y="50" width="20" height="60" fill="#64748b"/>
+    <rect x="160" y="170" width="20" height="60" fill="#64748b"/>
+
+    <!-- CFD Flow streamlines -->
+    <path d="M 10 75 Q 150 75 170 120 T 360 90" fill="none" stroke="#3b82f6" stroke-width="2"/>
+    <path d="M 10 95 Q 140 100 170 130 T 360 110" fill="none" stroke="#06b6d4" stroke-width="2.5"/>
+    <path d="M 10 115 Q 140 120 170 140 T 360 130" fill="none" stroke="#ef4444" stroke-width="3.5"/>
+    <path d="M 10 135 Q 140 140 170 145 T 360 145" fill="none" stroke="#ef4444" stroke-width="3.5"/>
+    <path d="M 10 155 Q 140 150 170 150 T 360 160" fill="none" stroke="#06b6d4" stroke-width="2.5"/>
+    <path d="M 10 175 Q 150 175 170 160 T 360 180" fill="none" stroke="#3b82f6" stroke-width="2"/>
+
+    <!-- Recirculation vortex behind restriction -->
+    <path d="M 200 70 C 240 60 250 100 210 95 C 190 90 190 75 200 70 Z" fill="none" stroke="#3b82f6" stroke-width="1.5" stroke-dasharray="3 2"/>
+    <path d="M 200 210 C 240 220 250 180 210 185 C 190 190 190 205 200 210 Z" fill="none" stroke="#3b82f6" stroke-width="1.5" stroke-dasharray="3 2"/>
+
+    <!-- Metrics box -->
+    <rect x="0" y="250" width="370" height="190" rx="6" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+    <g transform="translate(20, 275)">
+      <text x="0" y="0" fill="#64748b" font-family="monospace" font-size="11">VELOCIDAD MÁXIMA EN GARGANTA:</text>
+      <text x="0" y="24" fill="#0f172a" font-family="monospace" font-size="18" font-weight="700">18.4 m/s</text>
+
+      <text x="0" y="55" fill="#64748b" font-family="monospace" font-size="11">CAÍDA DE PRESIÓN TOTAL (ΔP):</text>
+      <text x="0" y="79" fill="#0284c7" font-family="monospace" font-size="18" font-weight="700">1.82 psi (Conforme)</text>
+
+      <text x="0" y="110" fill="#64748b" font-family="monospace" font-size="11">RIESGO DE EROSIÓN / CAVITACIÓN:</text>
+      <text x="0" y="132" fill="#10b981" font-family="monospace" font-size="14" font-weight="700">BAJO // MARGEN SEGURO</text>
+    </g>
+  </g>
+</svg>

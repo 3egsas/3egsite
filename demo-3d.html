@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Visor 3D Interactivo // Planta Demo | 3EG S.A.S.</title>
+  <meta name="description" content="Visualizador 3D interactivo de instalaciones industriales con gemelo digital en WebGL. Desarrollado por 3 Engineering Group S.A.S.">
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Babylon.js core y loaders -->
+  <script src="https://cdn.babylonjs.com/babylon.js"></script>
+  <script src="https://cdn.babylonjs.com/loaders/babylonjs.loaders.min.js"></script>
+
+  <style>
+    :root {
+      --bg-dark: #0f172a;
+      --panel-bg: rgba(255, 255, 255, 0.96);
+      --primary: #0284c7;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --border-color: #cbd5e1;
+      --font-sans: 'Inter', sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body, html {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      font-family: var(--font-sans);
+      background-color: #e2e8f0;
+    }
+
+    #renderCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      touch-action: none;
+      outline: none;
+    }
+
+    /* Barra Superior de Control */
+    .top-toolbar {
+      position: absolute;
+      top: 16px;
+      left: 16px;
+      right: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      pointer-events: none;
+      z-index: 100;
+    }
+
+    .toolbar-left, .toolbar-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      pointer-events: auto;
+    }
+
+    .btn-tool {
+      background-color: var(--panel-bg);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      padding: 8px 16px;
+      font-family: var(--font-sans);
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--text-main);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.08);
+      transition: all 0.2s ease;
+    }
+
+    .btn-tool:hover {
+      background-color: #ffffff;
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .btn-tool.primary {
+      background-color: #0f172a;
+      color: #ffffff;
+      border-color: #0f172a;
+    }
+
+    .btn-tool.primary:hover {
+      background-color: #1e293b;
+      color: #ffffff;
+    }
+
+    .title-badge {
+      background-color: rgba(15, 23, 42, 0.9);
+      color: #ffffff;
+      padding: 8px 16px;
+      border-radius: 6px;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .dot-live {
+      width: 8px;
+      height: 8px;
+      background-color: #10b981;
+      border-radius: 50%;
+      box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.3);
+    }
+
+    /* Panel de Ayuda / Instrucciones */
+    .controls-help-box {
+      position: absolute;
+      bottom: 20px;
+      left: 20px;
+      background-color: var(--panel-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 14px 18px;
+      box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+      z-index: 100;
+      max-width: 320px;
+    }
+
+    .controls-help-box h4 {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .controls-help-box ul {
+      list-style: none;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .controls-help-box li strong {
+      color: var(--text-main);
+      font-family: var(--font-mono);
+    }
+
+    /* Pantalla de Carga Técnica */
+    .loading-overlay {
+      position: absolute;
+      inset: 0;
+      background-color: #f8fafc;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      transition: opacity 0.5s ease, visibility 0.5s ease;
+    }
+
+    .loading-overlay.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .loading-card {
+      background-color: #ffffff;
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 36px 44px;
+      text-align: center;
+      max-width: 440px;
+      box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+    }
+
+    .loading-card h2 {
+      font-size: 1.25rem;
+      color: var(--text-main);
+      margin-bottom: 8px;
+      font-weight: 700;
+    }
+
+    .loading-card p {
+      font-size: 0.875rem;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+    }
+
+    .progress-bar-container {
+      width: 100%;
+      height: 8px;
+      background-color: #e2e8f0;
+      border-radius: 4px;
+      overflow: hidden;
+      margin-bottom: 12px;
+    }
+
+    .progress-bar-fill {
+      width: 0%;
+      height: 100%;
+      background-color: var(--primary);
+      transition: width 0.2s ease;
+    }
+
+    .loading-status-text {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    @media (max-width: 768px) {
+      .top-toolbar {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+      }
+      .controls-help-box {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Barra Superior -->
+  <div class="top-toolbar">
+    <div class="toolbar-left">
+      <a href="index.html" class="btn-tool">
+        ← Volver al Sitio Principal
+      </a>
+      <div class="title-badge">
+        <span class="dot-live"></span>
+        <span>3EG // PLANTA DEMO 3D AS-BUILT</span>
+      </div>
+    </div>
+    
+    <div class="toolbar-right">
+      <button id="reset-cam-btn" class="btn-tool" title="Restablecer vista inicial">
+        ⟲ Restablecer Cámara
+      </button>
+      <a href="index.html#contacto" class="btn-tool primary">
+        Solicitar Levantamiento 3D
+      </a>
+    </div>
+  </div>
+
+  <!-- Controles de Ayuda -->
+  <div class="controls-help-box">
+    <h4>Navegación 3D</h4>
+    <ul>
+      <li><strong>Clic Izquierdo:</strong> Rotar órbita</li>
+      <li><strong>Clic Derecho:</strong> Desplazar (Pan)</li>
+      <li><strong>Rueda Ratón:</strong> Zoom In / Out</li>
+      <li><strong>Táctil:</strong> 1 dedo rotar, 2 dedos zoom</li>
+    </ul>
+  </div>
+
+  <!-- Pantalla de Carga -->
+  <div id="loading-overlay" class="loading-overlay">
+    <div class="loading-card">
+      <img src="assets/images/logo-3eg.svg" alt="3EG" style="height: 48px; margin-bottom: 20px;" onerror="this.src='assets/images/logo-3eg.png'">
+      <h2>Cargando Modelo 3D</h2>
+      <p>Descargando maqueta industrial y texturas WebGL...</p>
+      
+      <div class="progress-bar-container">
+        <div id="progress-fill" class="progress-bar-fill"></div>
+      </div>
+      
+      <div id="loading-status" class="loading-status-text">Inicializando motor Babylon.js...</div>
+    </div>
+  </div>
+
+  <!-- Canvas WebGL -->
+  <canvas id="renderCanvas"></canvas>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const canvas = document.getElementById('renderCanvas');
+      const loadingOverlay = document.getElementById('loading-overlay');
+      const progressFill = document.getElementById('progress-fill');
+      const loadingStatus = document.getElementById('loading-status');
+      const resetCamBtn = document.getElementById('reset-cam-btn');
+
+      if (!canvas) return;
+
+      const engine = new BABYLON.Engine(canvas, true, { preserveDrawingBuffer: true, stencil: true });
+
+      function createScene() {
+        const scene = new BABYLON.Scene(engine);
+        scene.clearColor = new BABYLON.Color4(0.94, 0.96, 0.98, 1); // Fondo claro técnico sobrio
+
+        // Cámara orbital
+        const camera = new BABYLON.ArcRotateCamera(
+          "camera",
+          -Math.PI / 3.5,
+          Math.PI / 2.8,
+          65,
+          new BABYLON.Vector3(0, 5, 0),
+          scene
+        );
+        camera.attachControl(canvas, true);
+        camera.lowerRadiusLimit = 5;
+        camera.upperRadiusLimit = 160;
+        camera.wheelPrecision = 20;
+
+        if (resetCamBtn) {
+          resetCamBtn.addEventListener('click', () => {
+            camera.alpha = -Math.PI / 3.5;
+            camera.beta = Math.PI / 2.8;
+            camera.radius = 65;
+            camera.target = new BABYLON.Vector3(0, 5, 0);
+          });
+        }
+
+        // Iluminación hemisférica y direccional
+        const hemiLight = new BABYLON.HemisphericLight("hemiLight", new BABYLON.Vector3(0, 1, 0), scene);
+        hemiLight.intensity = 0.85;
+        hemiLight.diffuse = new BABYLON.Color3(1, 1, 1);
+        hemiLight.groundColor = new BABYLON.Color3(0.8, 0.85, 0.9);
+
+        const dirLight = new BABYLON.DirectionalLight("dirLight", new BABYLON.Vector3(-1, -2, -1), scene);
+        dirLight.position = new BABYLON.Vector3(40, 80, 40);
+        dirLight.intensity = 1.1;
+
+        // Suelo técnico de referencia
+        const ground = BABYLON.MeshBuilder.CreateGround("ground", { width: 140, height: 140 }, scene);
+        ground.position.y = -0.05;
+        const groundMat = new BABYLON.StandardMaterial("groundMat", scene);
+        groundMat.diffuseColor = new BABYLON.Color3(0.9, 0.92, 0.95);
+        groundMat.specularColor = new BABYLON.Color3(0.1, 0.1, 0.1);
+        ground.material = groundMat;
+
+        // Carga del modelo GLB con callback de progreso
+        BABYLON.SceneLoader.ImportMesh(
+          "",
+          "assets/models/",
+          "planta_demo.glb",
+          scene,
+          function (meshes) {
+            // Modelo cargado exitosamente
+            if (loadingOverlay) {
+              loadingOverlay.classList.add('hidden');
+            }
+          },
+          function (evt) {
+            // Progreso de carga
+            if (evt.lengthComputable) {
+              const percentage = Math.round((evt.loaded * 100) / evt.total);
+              if (progressFill) progressFill.style.width = percentage + "%";
+              if (loadingStatus) {
+                const loadedMB = (evt.loaded / (1024 * 1024)).toFixed(1);
+                const totalMB = (evt.total / (1024 * 1024)).toFixed(1);
+                loadingStatus.textContent = `Descargando: ${percentage}% (${loadedMB} MB / ${totalMB} MB)`;
+              }
+            } else {
+              const loadedMB = (evt.loaded / (1024 * 1024)).toFixed(1);
+              if (loadingStatus) loadingStatus.textContent = `Cargando: ${loadedMB} MB...`;
+            }
+          },
+          function (scene, message, exception) {
+            console.error("Error al cargar modelo 3D:", message, exception);
+            if (loadingStatus) {
+              loadingStatus.textContent = "Aviso: No se pudo cargar el archivo GLB local. Verifique su ruta.";
+            }
+          }
+        );
+
+        return scene;
+      }
+
+      const scene = createScene();
+
+      engine.runRenderLoop(() => {
+        scene.render();
+      });
+
+      window.addEventListener('resize', () => {
+        engine.resize();
+      });
+    });
+  </script>
+</body>
+</html>

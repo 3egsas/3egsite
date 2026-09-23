@@ -1,33 +1,19 @@
-# Vim
-*~
-*.sw[p_]
-
-# Sublime Text
-*.sublime-project
-*.sublime-workspace
-
-# Ruby Gem
-*.gem
-.bundle
-Gemfile.lock
-**/vendor/bundle
-
-# Node.js and NPM
-node_modules
-npm-debug.log*
-package-lock.json
-codekit-config.json
-
-# macOS
+# Sistema Operativo
 .DS_Store
+**/.DS_Store
+Thumbs.db
 
-# Jekyll generated files
-.jekyll-cache
-.jekyll-metadata
-.sass-cache
-_asset_bundler_cache
-_site
+# Respaldo local de versiones previas
+_OLD/
 
-# Demo generated files
-docs
-test
+# Logs y temporales
+*.log
+node_modules/
+dist/
+.tmp/
+
+# Jekyll cache heredado
+.jekyll-cache/
+.jekyll-metadata/
+.sass-cache/
+_site/
