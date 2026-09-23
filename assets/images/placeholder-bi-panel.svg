@@ -1,0 +1,227 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" width="100%" height="100%">
+  <defs>
+    <linearGradient id="panelBg" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="100%" stop-color="#f1f5f9"/>
+    </linearGradient>
+    <linearGradient id="chartGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0284c7" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#0284c7" stop-opacity="0.0"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="700" rx="8" fill="url(#panelBg)" stroke="#cbd5e1" stroke-width="1.5"/>
+
+  <!-- Top bar / Title -->
+  <rect x="0" y="0" width="1200" height="52" rx="8" fill="#0f172a"/>
+  <rect x="0" y="44" width="1200" height="8" fill="#0f172a"/>
+  <circle cx="28" cy="26" r="6" fill="#ef4444"/>
+  <circle cx="48" cy="26" r="6" fill="#f59e0b"/>
+  <circle cx="68" cy="26" r="6" fill="#10b981"/>
+  <text x="100" y="31" fill="#f8fafc" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="14" font-weight="600" letter-spacing="0.5">3EG INTELLIGENCE // PANEL DE INTEGRIDAD OPERATIVA &amp; BI INDUSTRIAL</text>
+  <rect x="1000" y="14" width="170" height="24" rx="4" fill="#1e293b"/>
+  <text x="1085" y="30" text-anchor="middle" fill="#38bdf8" font-family="monospace" font-size="11" font-weight="600">ONLINE • TIEMPO REAL</text>
+
+  <!-- Left Sidebar / Navigation -->
+  <rect x="0" y="52" width="220" height="648" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="24" y="90" fill="#64748b" font-family="monospace" font-size="11" font-weight="700" letter-spacing="1">MÓDULOS DE INTEGRACIÓN</text>
+  
+  <rect x="14" y="105" width="192" height="36" rx="6" fill="#e0f2fe" stroke="#0284c7" stroke-width="1"/>
+  <text x="32" y="128" fill="#0369a1" font-family="-apple-system, sans-serif" font-size="13" font-weight="600"> Mapa de Activos Planta</text>
+  
+  <rect x="14" y="150" width="192" height="36" rx="6" fill="#f8fafc" stroke="#f1f5f9" stroke-width="1"/>
+  <text x="32" y="173" fill="#475569" font-family="-apple-system, sans-serif" font-size="13"> Monitoreo de Corrosión</text>
+
+  <rect x="14" y="195" width="192" height="36" rx="6" fill="#f8fafc" stroke="#f1f5f9" stroke-width="1"/>
+  <text x="32" y="218" fill="#475569" font-family="-apple-system, sans-serif" font-size="13"> Evaluaciones API 579 FFS</text>
+
+  <rect x="14" y="240" width="192" height="36" rx="6" fill="#f8fafc" stroke="#f1f5f9" stroke-width="1"/>
+  <text x="32" y="263" fill="#475569" font-family="-apple-system, sans-serif" font-size="13"> Matriz de Riesgo RBI</text>
+
+  <rect x="14" y="285" width="192" height="36" rx="6" fill="#f8fafc" stroke="#f1f5f9" stroke-width="1"/>
+  <text x="32" y="308" fill="#475569" font-family="-apple-system, sans-serif" font-size="13"> Telemetría Operacional</text>
+
+  <!-- Notice guide for user -->
+  <rect x="14" y="525" width="192" height="150" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-dasharray="3 3"/>
+  <text x="24" y="550" fill="#0f172a" font-family="monospace" font-size="11" font-weight="700">GUÍA DE CAPTURA:</text>
+  <text x="24" y="570" fill="#64748b" font-family="-apple-system, sans-serif" font-size="11">Sustituir por captura</text>
+  <text x="24" y="587" fill="#64748b" font-family="-apple-system, sans-serif" font-size="11">real de tu dashboard</text>
+  <text x="24" y="604" fill="#64748b" font-family="-apple-system, sans-serif" font-size="11">(Power BI / Web / App).</text>
+  <text x="24" y="628" fill="#0284c7" font-family="monospace" font-size="10">Ratio: 16:9</text>
+  <text x="24" y="645" fill="#0284c7" font-family="monospace" font-size="10">Recomendado: 1200x700px</text>
+
+  <!-- Top KPI Cards -->
+  <!-- Card 1 -->
+  <rect x="240" y="70" width="220" height="95" rx="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="260" y="96" fill="#64748b" font-family="monospace" font-size="11" font-weight="600">ACTIVOS MONITOREADOS</text>
+  <text x="260" y="132" fill="#0f172a" font-family="monospace" font-size="30" font-weight="700">148</text>
+  <text x="325" y="130" fill="#10b981" font-family="-apple-system, sans-serif" font-size="12" font-weight="600">100% auditables</text>
+  <rect x="260" y="146" width="180" height="4" rx="2" fill="#e2e8f0"/>
+  <rect x="260" y="146" width="160" height="4" rx="2" fill="#0284c7"/>
+
+  <!-- Card 2 -->
+  <rect x="475" y="70" width="220" height="95" rx="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="495" y="96" fill="#64748b" font-family="monospace" font-size="11" font-weight="600">ESTADO DE INTEGRIDAD</text>
+  <text x="495" y="132" fill="#0f172a" font-family="monospace" font-size="30" font-weight="700">94.2%</text>
+  <text x="600" y="130" fill="#10b981" font-family="-apple-system, sans-serif" font-size="12" font-weight="600">Conforme</text>
+  <rect x="495" y="146" width="180" height="4" rx="2" fill="#e2e8f0"/>
+  <rect x="495" y="146" width="170" height="4" rx="2" fill="#10b981"/>
+
+  <!-- Card 3 -->
+  <rect x="710" y="70" width="220" height="95" rx="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="730" y="96" fill="#64748b" font-family="monospace" font-size="11" font-weight="600">INSPECCIONES PENDIENTES</text>
+  <text x="730" y="132" fill="#0f172a" font-family="monospace" font-size="30" font-weight="700">4</text>
+  <text x="765" y="130" fill="#f59e0b" font-family="-apple-system, sans-serif" font-size="12" font-weight="600">RBI Ventana 60d</text>
+  <rect x="730" y="146" width="180" height="4" rx="2" fill="#e2e8f0"/>
+  <rect x="730" y="146" width="50" height="4" rx="2" fill="#f59e0b"/>
+
+  <!-- Card 4 -->
+  <rect x="945" y="70" width="235" height="95" rx="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="965" y="96" fill="#64748b" font-family="monospace" font-size="11" font-weight="600">TASA CORROSIÓN PROMEDIO</text>
+  <text x="965" y="132" fill="#0f172a" font-family="monospace" font-size="30" font-weight="700">0.08</text>
+  <text x="1055" y="130" fill="#475569" font-family="monospace" font-size="12">mm/año (ICDA)</text>
+  <rect x="965" y="146" width="195" height="4" rx="2" fill="#e2e8f0"/>
+  <rect x="965" y="146" width="40" height="4" rx="2" fill="#38bdf8"/>
+
+  <!-- Main View: Plant Map & Visual Blueprint Layout -->
+  <rect x="240" y="180" width="570" height="495" rx="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="265" y="210" fill="#0f172a" font-family="-apple-system, sans-serif" font-size="14" font-weight="700">MAPA TÉCNICO DE PLANTA // VINCULACIÓN CON BI</text>
+  <text x="265" y="228" fill="#64748b" font-family="monospace" font-size="11">TAGGING DE EQUIPOS Y CIRCUITOS DE TUBERÍA EN TIEMPO REAL</text>
+
+  <!-- Technical Grid background -->
+  <g opacity="0.15">
+    <line x1="260" y1="250" x2="790" y2="250" stroke="#0284c7" stroke-width="0.8"/>
+    <line x1="260" y1="300" x2="790" y2="300" stroke="#0284c7" stroke-width="0.8"/>
+    <line x1="260" y1="350" x2="790" y2="350" stroke="#0284c7" stroke-width="0.8"/>
+    <line x1="260" y1="400" x2="790" y2="400" stroke="#0284c7" stroke-width="0.8"/>
+    <line x1="260" y1="450" x2="790" y2="450" stroke="#0284c7" stroke-width="0.8"/>
+    <line x1="260" y1="500" x2="790" y2="500" stroke="#0284c7" stroke-width="0.8"/>
+    <line x1="260" y1="550" x2="790" y2="550" stroke="#0284c7" stroke-width="0.8"/>
+    <line x1="260" y1="600" x2="790" y2="600" stroke="#0284c7" stroke-width="0.8"/>
+    
+    <line x1="300" y1="240" x2="300" y2="650" stroke="#0284c7" stroke-width="0.8"/>
+    <line x1="380" y1="240" x2="380" y2="650" stroke="#0284c7" stroke-width="0.8"/>
+    <line x1="460" y1="240" x2="460" y2="650" stroke="#0284c7" stroke-width="0.8"/>
+    <line x1="540" y1="240" x2="540" y2="650" stroke="#0284c7" stroke-width="0.8"/>
+    <line x1="620" y1="240" x2="620" y2="650" stroke="#0284c7" stroke-width="0.8"/>
+    <line x1="700" y1="240" x2="700" y2="650" stroke="#0284c7" stroke-width="0.8"/>
+    <line x1="780" y1="240" x2="780" y2="650" stroke="#0284c7" stroke-width="0.8"/>
+  </g>
+
+  <!-- Schematic equipment shapes -->
+  <!-- Tank 1 (TK-101) -->
+  <circle cx="360" cy="340" r="55" fill="#f1f5f9" stroke="#0284c7" stroke-width="2.5"/>
+  <circle cx="360" cy="340" r="45" fill="#e0f2fe" stroke="#38bdf8" stroke-width="1.5"/>
+  <text x="360" y="337" text-anchor="middle" fill="#0f172a" font-family="monospace" font-size="13" font-weight="700">TK-101</text>
+  <text x="360" y="352" text-anchor="middle" fill="#0369a1" font-family="monospace" font-size="10">Crudo 5,000 bbl</text>
+  <circle cx="400" cy="300" r="8" fill="#10b981"/>
+
+  <!-- Tank 2 (TK-102) -->
+  <circle cx="520" cy="340" r="55" fill="#f1f5f9" stroke="#0284c7" stroke-width="2.5"/>
+  <circle cx="520" cy="340" r="45" fill="#e0f2fe" stroke="#38bdf8" stroke-width="1.5"/>
+  <text x="520" y="337" text-anchor="middle" fill="#0f172a" font-family="monospace" font-size="13" font-weight="700">TK-102</text>
+  <text x="520" y="352" text-anchor="middle" fill="#0369a1" font-family="monospace" font-size="10">Agua Formación</text>
+  <circle cx="560" cy="300" r="8" fill="#10b981"/>
+
+  <!-- Separator Vessel (V-201) -->
+  <rect x="640" y="310" width="120" height="60" rx="25" fill="#f8fafc" stroke="#0f172a" stroke-width="2"/>
+  <text x="700" y="340" text-anchor="middle" fill="#0f172a" font-family="monospace" font-size="12" font-weight="700">V-201 (Separador)</text>
+  <text x="700" y="355" text-anchor="middle" fill="#f59e0b" font-family="monospace" font-size="10">Inspección FFS N-2</text>
+  <circle cx="750" cy="315" r="8" fill="#f59e0b"/>
+
+  <!-- Piping connections -->
+  <path d="M 415 340 L 465 340 M 575 340 L 640 340" stroke="#0284c7" stroke-width="4" fill="none"/>
+  <path d="M 360 395 L 360 480 L 500 480" stroke="#0284c7" stroke-width="3" stroke-dasharray="6 3" fill="none"/>
+  <path d="M 520 395 L 520 480 L 500 480" stroke="#0284c7" stroke-width="3" stroke-dasharray="6 3" fill="none"/>
+  
+  <!-- Pump Station (P-101A/B) -->
+  <rect x="500" y="460" width="70" height="40" rx="4" fill="#0f172a"/>
+  <text x="535" y="485" text-anchor="middle" fill="#ffffff" font-family="monospace" font-size="11" font-weight="700">P-101A/B</text>
+  
+  <path d="M 570 480 L 700 480 L 700 370" stroke="#0284c7" stroke-width="3" fill="none"/>
+
+  <!-- Interactive Tag Box -->
+  <rect x="300" y="525" width="260" height="120" rx="6" fill="#0f172a" opacity="0.95"/>
+  <text x="315" y="550" fill="#38bdf8" font-family="monospace" font-size="11" font-weight="700">EQUIPO ACTIVO: TK-101</text>
+  <text x="315" y="570" fill="#e2e8f0" font-family="-apple-system, sans-serif" font-size="11">Norma de diseño: API 650 / API 653</text>
+  <text x="315" y="588" fill="#e2e8f0" font-family="-apple-system, sans-serif" font-size="11">Espesor remanente: 9.4 mm (t_min: 6.2 mm)</text>
+  <text x="315" y="606" fill="#e2e8f0" font-family="-apple-system, sans-serif" font-size="11">Vida útil remanente: 14.8 años</text>
+  <text x="315" y="626" fill="#10b981" font-family="monospace" font-size="11" font-weight="700">CONDICIÓN: OPERABLE SEGURO</text>
+
+  <!-- Right Side: Trends & Analytics (BI) -->
+  <rect x="825" y="180" width="355" height="240" rx="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="845" y="210" fill="#0f172a" font-family="-apple-system, sans-serif" font-size="13" font-weight="700">TENDENCIA DE DEGRADACIÓN // ESPESOR</text>
+  <text x="845" y="226" fill="#64748b" font-family="monospace" font-size="10">Histórico de mediciones UT vs Curva proyectada</text>
+
+  <!-- Chart Area -->
+  <path d="M 855 370 L 910 345 L 970 330 L 1030 310 L 1090 280 L 1150 265 L 1150 380 L 855 380 Z" fill="url(#chartGrad)"/>
+  <path d="M 855 370 L 910 345 L 970 330 L 1030 310 L 1090 280 L 1150 265" fill="none" stroke="#0284c7" stroke-width="2.5"/>
+  <line x1="855" y1="350" x2="1150" y2="350" stroke="#ef4444" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <text x="1080" y="345" fill="#ef4444" font-family="monospace" font-size="9" font-weight="700">t_min requerido</text>
+  
+  <line x1="855" y1="380" x2="1150" y2="380" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="855" y="398" fill="#64748b" font-family="monospace" font-size="9">2020</text>
+  <text x="910" y="398" fill="#64748b" font-family="monospace" font-size="9">2021</text>
+  <text x="970" y="398" fill="#64748b" font-family="monospace" font-size="9">2022</text>
+  <text x="1030" y="398" fill="#64748b" font-family="monospace" font-size="9">2023</text>
+  <text x="1090" y="398" fill="#64748b" font-family="monospace" font-size="9">2024</text>
+  <text x="1140" y="398" fill="#0284c7" font-family="monospace" font-size="9" font-weight="700">2025</text>
+
+  <!-- Right Side Lower: RBI Risk Matrix Integration -->
+  <rect x="825" y="435" width="355" height="240" rx="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="845" y="465" fill="#0f172a" font-family="-apple-system, sans-serif" font-size="13" font-weight="700">MATRIZ DE RIESGO OPERACIONAL (API 581)</text>
+  <text x="845" y="481" fill="#64748b" font-family="monospace" font-size="10">Distribución de probabilidad vs consecuencia de falla</text>
+
+  <!-- 5x5 Matrix grid representation -->
+  <g transform="translate(855, 500)">
+    <!-- Row 5 (High PoF) -->
+    <rect x="0" y="0" width="35" height="24" fill="#fef08a" stroke="#ffffff"/>
+    <rect x="37" y="0" width="35" height="24" fill="#fed7aa" stroke="#ffffff"/>
+    <rect x="74" y="0" width="35" height="24" fill="#fca5a5" stroke="#ffffff"/>
+    <rect x="111" y="0" width="35" height="24" fill="#f87171" stroke="#ffffff"/>
+    <rect x="148" y="0" width="35" height="24" fill="#ef4444" stroke="#ffffff"/>
+
+    <!-- Row 4 -->
+    <rect x="0" y="26" width="35" height="24" fill="#bbf7d0" stroke="#ffffff"/>
+    <rect x="37" y="26" width="35" height="24" fill="#fef08a" stroke="#ffffff"/>
+    <rect x="74" y="26" width="35" height="24" fill="#fed7aa" stroke="#ffffff"/>
+    <rect x="111" y="26" width="35" height="24" fill="#fca5a5" stroke="#ffffff"/>
+    <rect x="148" y="26" width="35" height="24" fill="#f87171" stroke="#ffffff"/>
+
+    <!-- Row 3 -->
+    <rect x="0" y="52" width="35" height="24" fill="#bbf7d0" stroke="#ffffff"/>
+    <rect x="37" y="52" width="35" height="24" fill="#bbf7d0" stroke="#ffffff"/>
+    <rect x="74" y="52" width="35" height="24" fill="#fef08a" stroke="#ffffff"/>
+    <rect x="111" y="52" width="35" height="24" fill="#fed7aa" stroke="#ffffff"/>
+    <rect x="148" y="52" width="35" height="24" fill="#fca5a5" stroke="#ffffff"/>
+
+    <!-- Row 2 -->
+    <rect x="0" y="78" width="35" height="24" fill="#86efac" stroke="#ffffff"/>
+    <rect x="37" y="78" width="35" height="24" fill="#bbf7d0" stroke="#ffffff"/>
+    <rect x="74" y="78" width="35" height="24" fill="#bbf7d0" stroke="#ffffff"/>
+    <rect x="111" y="78" width="35" height="24" fill="#fef08a" stroke="#ffffff"/>
+    <rect x="148" y="78" width="35" height="24" fill="#fed7aa" stroke="#ffffff"/>
+
+    <!-- Row 1 (Low PoF) -->
+    <rect x="0" y="104" width="35" height="24" fill="#86efac" stroke="#ffffff"/>
+    <rect x="37" y="104" width="35" height="24" fill="#86efac" stroke="#ffffff"/>
+    <rect x="74" y="104" width="35" height="24" fill="#bbf7d0" stroke="#ffffff"/>
+    <rect x="111" y="104" width="35" height="24" fill="#bbf7d0" stroke="#ffffff"/>
+    <rect x="148" y="104" width="35" height="24" fill="#fef08a" stroke="#ffffff"/>
+
+    <!-- Asset markers on matrix -->
+    <circle cx="55" cy="90" r="6" fill="#0f172a"/>
+    <circle cx="92" cy="64" r="6" fill="#0f172a"/>
+    <circle cx="128" cy="38" r="6" fill="#ef4444" stroke="#ffffff" stroke-width="1.5"/>
+    <text x="140" y="42" fill="#ef4444" font-family="monospace" font-size="10" font-weight="700">1 ACTIVO</text>
+  </g>
+
+  <!-- Legend -->
+  <text x="1055" y="520" fill="#0f172a" font-family="-apple-system, sans-serif" font-size="11" font-weight="700">Nivel de Criticidad</text>
+  <circle cx="1060" cy="545" r="5" fill="#ef4444"/>
+  <text x="1075" y="549" fill="#475569" font-family="-apple-system, sans-serif" font-size="11">Alto Riesgo (1)</text>
+  <circle cx="1060" cy="570" r="5" fill="#f59e0b"/>
+  <text x="1075" y="574" fill="#475569" font-family="-apple-system, sans-serif" font-size="11">Medio (12)</text>
+  <circle cx="1060" cy="595" r="5" fill="#10b981"/>
+  <text x="1075" y="599" fill="#475569" font-family="-apple-system, sans-serif" font-size="11">Bajo / Conforme (135)</text>
+</svg>

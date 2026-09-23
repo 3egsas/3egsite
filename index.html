@@ -1,84 +1,662 @@
----
-layout: single
-author_profile: true
-toc: true
----
-<link rel="shortcut icon" type="image/x-icon" href="favicon.ico">
-
-<header>
-    <h1 id="page-title" class="page__title" itemprop="headline">Nuestros Servicios: </h1>
-</header>
-<p>
-    <ul>
-        <li>Ingeniería digital</li>
-        <li>Inspección y evaluaciones API</li>
-        <li>Evaluación de integridad de activos</li>
-        <li>Diseño y simulación mecánica</li>
-      </ul>
-</p>
-<p class="notice--info"><strong>Ayudamos a nuestros clientes a ser mas competitivos obteniendo el máximo y mas seguro provecho de sus activos.</strong>
-</p>
-Aquí puede descargar nuestro <strong><a href="/assets/docs/3EG-PORTAFOLIO_WEB.pdf" target=”_blank”>Portafolio</a></strong> y nuestra propuesta de <strong><a href="/assets/docs/3EG-INGENIERIA_DIGITAL_WEB.pdf" target=”_blank”>ingeniería digital</a></strong>.
-
-<h2 id="digitalizacion-3d" class=""tabindex="-1" style="outline: currentcolor;">Digitalización Industrial <a class="header-link" href="#digitalizacion-3d" title="Permalink"><span class="sr-only"></span></a></h2>
-
-<p>Gemelos digitales de activos e instalaciones para comprender, predecir y optimizar.</p>
-
-<p class="notice--warning"><strong>Nota:</strong> en este enlace puede observar un <code class="language-plaintext highlighter-rouge"><a href="https://myhub.autodesk360.com/ue29e490d/shares/public/SH512d4QTec90decfa6e0ba1bbe72c7aaa8b?mode=embed" target=”_blank”>Demo Funcional</a></code> de una planta de tratamiento de agua. Los entregables (100% editables) incluyen entre otros: 
-    <ul>
-        <li>Modelo 3D</li>
-        <li>Planimetrías</li>
-        <li>Isometrías (fabricación y montaje)</li>
-        <li>Diagramas PFD</li>
-        <li>Diagramas P&ID</li>
-        <li>Listados de Materiales</li>
-        <li>Bases de datos (Inventarios)</li>
-      </ul>
-</p>    
-
-<figure class="third ">
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>3EG S.A.S. | Integridad Mecánica, BI Industrial &amp; Gemelos Digitales</title>
+  <meta name="description" content="Servicios de ingeniería digital, evaluaciones de integridad mecánica (API 579, RBI API 580/581, ICDA/ECDA), gemelos digitales 3D y plataforma de BI operacional.">
+  <meta name="keywords" content="integridad mecánica, API 579, API 580, RBI, gemelos digitales, bi industrial, corrosión, icda, ecda, simulación fem, cfd, recipientes api 510, tuberías api 570, tanques api 653">
   
-    
-    <a href="/assets/images/111228.png" class="image-popup">
-        <img src="/assets/images/111228.png" alt="3D-1">
-    </a>
+  <!-- Open Graph -->
+  <meta property="og:title" content="3EG S.A.S. | Integridad Mecánica &amp; BI Industrial">
+  <meta property="og:description" content="Acompañamos a la industria a maximizar la vida útil y seguridad de sus activos con ingeniería rigurosa, modelos 3D y BI en tiempo real.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://3eg.co">
   
-
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
   
-    <a href="/assets/images/111947.png" class="image-popup">
-        <img src="/assets/images/111947.png" alt="3D-2">
-    </a>
+  <!-- Tipografía técnica Google Fonts (Inter + JetBrains Mono) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
   
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
 
-  
-    <a href="/assets/images/Edited.jpg" class="image-popup">
-        <img src="/assets/images/Edited.jpg" alt="3D-3">
-    </a>
-  
-</figure>
+  <!-- Header / Barra de Navegación -->
+  <header class="site-header">
+    <div class="container">
+      <a href="#" class="brand" title="3 Engineering Group">
+        <img src="assets/images/logo-3eg.svg" alt="3EG Logo" class="brand-logo" onerror="this.src='assets/images/logo-3eg.png'">
+        <div class="brand-title">
+          <span class="brand-name">3EG S.A.S.</span>
+          <span class="brand-sub">ENGINEERING GROUP</span>
+        </div>
+      </a>
 
-<h2 id="icda-ecda">Evaluación ICDA – ECDA <a class="header-link" href="#icda-ecda" title="Permalink"><span class="sr-only"></span></a></h2>
+      <nav class="main-nav">
+        <ul class="nav-links">
+          <li><a href="#hero">Inicio</a></li>
+          <li><a href="#showcase">Productos &amp; Showcase</a></li>
+          <li><a href="#servicios">Servicios de Integridad</a></li>
+          <li><a href="#entregables">Entregables</a></li>
+          <li><a href="#contacto">Contacto</a></li>
+        </ul>
+      </nav>
 
-<p>Metodologías para la evaluación directa de la corrosión interna y externa de acuerdo a la <strong>NACE</strong>.</p>
+      <div class="header-actions">
+        <a href="demo-3d.html" target="_blank" class="btn btn-outline btn-sm" title="Abrir Visor 3D en nueva ventana">
+          <span>Visor 3D</span> ↗
+        </a>
+        <a href="#contacto" class="btn btn-primary btn-sm">Solicitar Demo</a>
+        <button id="mobile-menu-toggle" class="mobile-toggle" aria-label="Abrir menú">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+        </button>
+      </div>
+    </div>
+  </header>
 
-<h2 id="simulacion">Simulacion <a class="header-link" href="#simulacion" title="Permalink"><span class="sr-only"></span></a></h2>
+  <main>
+    <!-- HERO SECTION TÉCNICO -->
+    <section id="hero" class="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <div class="hero-text-col">
+            <div class="hero-meta">
+              <span class="tech-badge live">Release Operativo</span>
+              <span class="tech-badge primary">BI Industrial &amp; Asset Integrity</span>
+              <span class="tech-badge">API / ASME / NACE</span>
+            </div>
 
-<p>
-<ul>
-    <li>Fluido Dinámicas y Flow Assurance</li>
-    <li>Elementos Finitos, CFD</li>
-    <li>Mecánicas y Pipe Stress Analysis</li>
-  </ul>
-</p>
+            <h1 class="hero-title">
+              Integridad Mecánica, <span>BI Industrial</span> y Gemelos Digitales
+            </h1>
 
-<h2 id="integriad-mecanica">Programas de integridad mecánica <a class="header-link" href="#integriad-mecanica" title="Permalink"><span class="sr-only"></span></a></h2>
+            <p class="hero-lead">
+              Acompañamos a la industria de procesos a maximizar la seguridad y confiabilidad de sus activos. Integramos datos reales de planta, modelos 3D y evaluaciones de ingeniería avanzada para la toma de decisiones basada en condición.
+            </p>
 
-<p>Planee y establezca el alcance de los programas de inspección como apoyo a su programa de integridad mecánica de sus activos.</p>
+            <div class="hero-ctas">
+              <a href="#showcase" class="btn btn-primary btn-lg">Explorar Showcase Técnico ↓</a>
+              <a href="#contacto" class="btn btn-accent btn-lg">Agendar Demostración</a>
+              <a href="assets/docs/3EG-PORTAFOLIO_WEB.pdf" target="_blank" class="btn btn-outline btn-lg" title="Descargar Portafolio Técnico Oficial">
+                Descargar Portafolio (PDF)
+              </a>
+            </div>
 
-<h2 id="ffs">Evaluaciones Fitness for Service API 579 <a class="header-link" href="#ffs" title="Permalink"><span class="sr-only"></span></a></h2>
+            <div class="hero-specs">
+              <div class="spec-item">
+                <span class="spec-val">API 579-1</span>
+                <span class="spec-label">Evaluaciones FFS Niveles 1, 2 y 3</span>
+              </div>
+              <div class="spec-item">
+                <span class="spec-val">API 580/581</span>
+                <span class="spec-label">Inspección Basada en Riesgo (RBI)</span>
+              </div>
+              <div class="spec-item">
+                <span class="spec-val">NACE SP0106</span>
+                <span class="spec-label">Evaluaciones ICDA / ECDA Ductos</span>
+              </div>
+            </div>
+          </div>
 
-<p>La evaluación de Integridad y aptitud para el servicio permite planear el flujo de caja y determinar si es crítico el daño en un equipo.</p>
+          <!-- Hero Visual: Tarjeta de Acceso al Panel -->
+          <div class="hero-visual-col">
+            <div class="hero-visual-card">
+              <div class="card-header-bar">
+                <div class="card-controls">
+                  <span class="card-dot r"></span>
+                  <span class="card-dot y"></span>
+                  <span class="card-dot g"></span>
+                </div>
+                <span class="card-title-text">3EG_PANEL_INTEGRIDAD_V2.0 // INDUSTRIAL BI</span>
+                <span class="tech-badge live" style="font-size: 0.65rem; padding: 2px 6px;">EN LÍNEA</span>
+              </div>
 
-<h2 id="rbi">Inspección Basada en Riesgo (RBI) <a class="header-link" href="#rbi" title="Permalink"><span class="sr-only"></span></a></h2>
+              <img src="assets/images/placeholder-bi-panel.svg" alt="Preview del Panel de Integridad y BI Industrial de 3EG" class="hero-preview-img">
 
-<p>Establezca las fechas de próximas inspecciones basadas en el riesgo de los equipos, y no solo en su condición o la probabilidad de falla.</p>
+              <div class="card-footer-info">
+                <div class="card-footer-left">
+                  <span class="card-footer-label">Módulo Activo:</span>
+                  <span class="card-footer-desc">Mapa de Planta &amp; Monitoreo de Condición</span>
+                </div>
+                <a href="#showcase" class="btn btn-sm btn-outline">Ver Detalles ↓</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SHOWCASE INTERACTIVO (CARRUSEL TÉCNICO MULTI-PRODUCTO) -->
+    <section id="showcase" class="showcase-section" tabindex="0">
+      <div class="container">
+        <div class="section-intro">
+          <span class="tech-badge primary">Showcase de Capacidades Técnicas</span>
+          <h2>Ecosistema Integrado de Soluciones</h2>
+          <p>
+            Explore nuestras cuatro dimensiones tecnológicas: desde plataformas de BI conectadas a planta hasta gemelos 3D y cálculos numéricos certificados.
+          </p>
+        </div>
+
+        <!-- Pestañas del Carrusel -->
+        <div class="showcase-tabs">
+          <button class="showcase-tab-btn active" data-slide-index="0">
+            <span class="tab-num">01</span>
+            <span>Panel de Integridad &amp; BI</span>
+          </button>
+          <button class="showcase-tab-btn" data-slide-index="1">
+            <span class="tab-num">02</span>
+            <span>Modelado 3D &amp; Gemelo Digital</span>
+          </button>
+          <button class="showcase-tab-btn" data-slide-index="2">
+            <span class="tab-num">03</span>
+            <span>Evaluaciones API 579 &amp; RBI</span>
+          </button>
+          <button class="showcase-tab-btn" data-slide-index="3">
+            <span class="tab-num">04</span>
+            <span>Simulación FEM &amp; CFD</span>
+          </button>
+        </div>
+
+        <!-- Contenedor de Diapositivas -->
+        <div class="showcase-wrapper">
+          <div class="showcase-slides">
+            
+            <!-- SLIDE 1: PANEL DE INTEGRIDAD & BI -->
+            <div class="showcase-slide active" id="slide-0">
+              <div class="slide-media">
+                <img src="assets/images/placeholder-bi-panel.svg" alt="Panel de Integridad y BI Industrial de 3EG">
+              </div>
+              <div class="slide-details">
+                <div class="slide-details-header">
+                  <span class="slide-meta-tag">Inteligencia de Negocios // Planta Operativa</span>
+                  <h3 class="slide-title">Panel de Integridad &amp; BI en Tiempo Real</h3>
+                  <p class="slide-desc">
+                    Nuestra solución insignia integra Business Intelligence con telemetría de campo y registros de inspección, transformando datos dispersos en decisiones claras de integridad mecánica y continuidad operativa.
+                  </p>
+                  <ul class="slide-features-list">
+                    <li>
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                      <span><strong>Mapa de activos georreferenciado:</strong> Tagging dinámico de tanques, recipientes y circuitos de tuberías.</span>
+                    </li>
+                    <li>
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                      <span><strong>Tasas de corrosión &amp; MAWP:</strong> Algoritmos automáticos de cálculo de velocidad de desgaste y presión admisible.</span>
+                    </li>
+                    <li>
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                      <span><strong>Matriz de riesgo activa:</strong> Visualización de criticidad basada en API 580/581 para programar paradas eficientes.</span>
+                    </li>
+                  </ul>
+                </div>
+
+                <div class="slide-cta-block">
+                  <a href="#contacto" class="btn btn-accent">Solicitar Demostración del Panel</a>
+                  <span class="slide-capture-hint">
+                    Guía de captura: Imagen de tu dashboard real en Power BI o plataforma web (1200x700 px).
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <!-- SLIDE 2: MODELADO 3D & GEMELOS DIGITALES -->
+            <div class="showcase-slide" id="slide-1">
+              <div class="slide-media">
+                <img src="assets/images/placeholder-modelado-3d.svg" alt="Modelado 3D y Gemelos Digitales de Plantas Industriales">
+              </div>
+              <div class="slide-details">
+                <div class="slide-details-header">
+                  <span class="slide-meta-tag">Ingeniería Digital // Modelado 3D/4D/5D</span>
+                  <h3 class="slide-title">Gemelos Digitales &amp; Maquetas As-Built</h3>
+                  <p class="slide-desc">
+                    Digitalizamos activos e instalaciones complejas mediante levantamiento de campo, nubes de puntos y modelado inteligente en plataformas como CADWorx y Plant 3D.
+                  </p>
+                  <ul class="slide-features-list">
+                    <li>
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                      <span><strong>Entregables 100% editables:</strong> Isométricos de fabricación, planimetrías y diagramas P&amp;ID auditables.</span>
+                    </li>
+                    <li>
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                      <span><strong>Gestión de interferencias:</strong> Simulación de montajes y ampliaciones antes de intervención en sitio.</span>
+                    </li>
+                    <li>
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                      <span><strong>Entorno 3D Interactivo:</strong> Visualizador WebGL dedicado disponible para exploración de la planta.</span>
+                    </li>
+                  </ul>
+                </div>
+
+                <div class="slide-cta-block">
+                  <a href="demo-3d.html" target="_blank" class="btn btn-primary" title="Abrir visor 3D en pantalla completa">
+                    Lanzar Visor 3D Interactivo ↗
+                  </a>
+                  <a href="assets/docs/3EG-INGENIERIA_DIGITAL_WEB.pdf" target="_blank" class="btn btn-outline btn-sm">
+                    Descargar Dossier de Ingeniería Digital (PDF)
+                  </a>
+                  <span class="slide-capture-hint">
+                    Guía de captura: Render o captura de maqueta CADWorx / Navisworks de planta (1200x700 px).
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <!-- SLIDE 3: EVALUACIONES API 579 & RBI -->
+            <div class="showcase-slide" id="slide-2">
+              <div class="slide-media">
+                <img src="assets/images/placeholder-reporte-api579.svg" alt="Informes de Integridad Mecánica API 579 y RBI">
+              </div>
+              <div class="slide-details">
+                <div class="slide-details-header">
+                  <span class="slide-meta-tag">Aptitud para el Servicio // API 579 &amp; RBI</span>
+                  <h3 class="slide-title">Dictámenes Técnicos FFS &amp; Gestión de Riesgo</h3>
+                  <p class="slide-desc">
+                    Determinamos con precisión ingenieril si un equipo con daño activo por corrosión, picaduras o deformaciones puede continuar en servicio seguro, optimizando el flujo de caja en reparaciones.
+                  </p>
+                  <ul class="slide-features-list">
+                    <li>
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                      <span><strong>Niveles 1, 2 y 3 (API 579-1):</strong> Desde cálculos analíticos de espesor mínimo hasta simulación FEA no lineal.</span>
+                    </li>
+                    <li>
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                      <span><strong>Cálculo de vida remanente (RL):</strong> Curvas predictivas basadas en tasas reales y mecanismos activos.</span>
+                    </li>
+                    <li>
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                      <span><strong>Optimización RBI (API 580/581):</strong> Extensión justificada de fechas de inspección basada en riesgo real.</span>
+                    </li>
+                  </ul>
+                </div>
+
+                <div class="slide-cta-block">
+                  <a href="#contacto" class="btn btn-primary">Consultar Evaluación FFS / RBI</a>
+                  <span class="slide-capture-hint">
+                    Guía de captura: Gráfico técnico de perfil de espesores o curva de vida remanente (1200x700 px).
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <!-- SLIDE 4: SIMULACIÓN NUMÉRICA FEM & CFD -->
+            <div class="showcase-slide" id="slide-3">
+              <div class="slide-media">
+                <img src="assets/images/placeholder-simulacion-fem.svg" alt="Simulación Numérica FEM y CFD en Equipos Industriales">
+              </div>
+              <div class="slide-details">
+                <div class="slide-details-header">
+                  <span class="slide-meta-tag">Cálculo Numérico // FEM &amp; CFD Avanzado</span>
+                  <h3 class="slide-title">Simulación Termomecánica &amp; Dinámica de Fluidos</h3>
+                  <p class="slide-desc">
+                    Modelado computacional riguroso de esfuerzos estructurales, análisis de flexibilidad de tuberías y dinámica de fluidos para resolver problemas complejos de proceso y asegurar integridad.
+                  </p>
+                  <ul class="slide-features-list">
+                    <li>
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                      <span><strong>Análisis de Esfuerzos (FEA):</strong> Mapas de von Mises, concentradores de tensión y pandeo elástico/plástico.</span>
+                    </li>
+                    <li>
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                      <span><strong>Dinámica de Fluidos (CFD):</strong> Patrones de flujo, caídas de presión (ΔP), mezclado y análisis de erosión.</span>
+                    </li>
+                    <li>
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                      <span><strong>Ventanas Operativas de Integridad (IOW):</strong> Definición de límites térmicos y mecánicos seguros.</span>
+                    </li>
+                  </ul>
+                </div>
+
+                <div class="slide-cta-block">
+                  <a href="#contacto" class="btn btn-primary">Cotizar Estudio de Simulación</a>
+                  <span class="slide-capture-hint">
+                    Guía de captura: Mapa de esfuerzos de von Mises o líneas de corriente de simulación CFD (1200x700 px).
+                  </span>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Barra de Control del Carrusel -->
+          <div class="showcase-controls">
+            <span class="control-counter">
+              <span id="carousel-current">01</span> / <span id="carousel-total">04</span>
+            </span>
+            <div class="control-arrows">
+              <button id="carousel-prev" class="arrow-btn" aria-label="Anterior diapositiva">←</button>
+              <button id="carousel-next" class="arrow-btn" aria-label="Siguiente diapositiva">→</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICIOS DE INGENIERÍA & NORMATIVAS -->
+    <section id="servicios" class="services-section">
+      <div class="container">
+        <div class="section-intro">
+          <span class="tech-badge primary">Portafolio Normativo</span>
+          <h2>Servicios de Ingeniería de Integridad</h2>
+          <p>
+            Rigurosidad técnica sustentada en los códigos y normas internacionales más exigentes de la industria del petróleo, gas, petroquímica y energía.
+          </p>
+        </div>
+
+        <div class="services-grid">
+          
+          <!-- Servicio 1 -->
+          <div class="service-card">
+            <div class="service-card-top">
+              <span class="tech-badge primary">API 579 / ASME FFS-1</span>
+              <div class="service-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+              </div>
+            </div>
+            <h3 class="service-title">Evaluaciones Fitness for Service</h3>
+            <p class="service-desc">
+              Evaluación cuantitativa de defectos para determinar si recipientes, tanques o ductos pueden operar con seguridad más allá de su espesor nominal de diseño.
+            </p>
+            <ul class="service-sublist">
+              <li>Cálculo de espesor mínimo requerido (t_min) y vida remanente</li>
+              <li>Recálculo de presión máxima admisible (MAWP)</li>
+              <li>Modelado FEA para daño complejo bajo Nivel 3</li>
+            </ul>
+          </div>
+
+          <!-- Servicio 2 -->
+          <div class="service-card">
+            <div class="service-card-top">
+              <span class="tech-badge">API 580 / API 581</span>
+              <div class="service-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
+              </div>
+            </div>
+            <h3 class="service-title">Inspección Basada en Riesgo (RBI)</h3>
+            <p class="service-desc">
+              Optimización científica de planes de inspección mediante matrices PoF (Probabilidad de Falla) vs. CoF (Consecuencia de Falla).
+            </p>
+            <ul class="service-sublist">
+              <li>Identificación y clasificación de amenazas por circuito</li>
+              <li>Jerarquización de criticidad de activos estáticos</li>
+              <li>Ajuste de frecuencias de paro e inspección no destructiva</li>
+            </ul>
+          </div>
+
+          <!-- Servicio 3 -->
+          <div class="service-card">
+            <div class="service-card-top">
+              <span class="tech-badge">NACE SP0106 / SP0204</span>
+              <div class="service-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+              </div>
+            </div>
+            <h3 class="service-title">Evaluaciones ICDA / ECDA</h3>
+            <p class="service-desc">
+              Metodologías directas para determinar susceptibilidad a corrosión interna y externa en ductos de transporte y recolección.
+            </p>
+            <ul class="service-sublist">
+              <li>Simulación de velocidad de corrosión según modelos multifásicos</li>
+              <li>Predicción de caídas de presión y patrones de flujo</li>
+              <li>Detección de puntos de acumulación de electrolitos y sedimentos</li>
+            </ul>
+          </div>
+
+          <!-- Servicio 4 -->
+          <div class="service-card">
+            <div class="service-card-top">
+              <span class="tech-badge">API 510 / 570 / 653</span>
+              <div class="service-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+              </div>
+            </div>
+            <h3 class="service-title">Inspección de Recipientes y Tanques</h3>
+            <p class="service-desc">
+              Inspecciones certificadas para recipientes a presión (510), sistemas de tuberías en operación (570) y tanques de almacenamiento (653).
+            </p>
+            <ul class="service-sublist">
+              <li>Medición de espesores UT y ensayos no destructivos (NDT)</li>
+              <li>Supervisión técnica de reparaciones y alteraciones</li>
+              <li>Emisión de informes formales y certificados de conformidad</li>
+            </ul>
+          </div>
+
+          <!-- Servicio 5 -->
+          <div class="service-card">
+            <div class="service-card-top">
+              <span class="tech-badge">NACE &amp; ASTM</span>
+              <div class="service-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path></svg>
+              </div>
+            </div>
+            <h3 class="service-title">Monitoreo y Diagnóstico de Corrosión</h3>
+            <p class="service-desc">
+              Control integral del estado corrosivo en sistemas cerrados mediante instrumentación, cupones y análisis de laboratorio avanzados.
+            </p>
+            <ul class="service-sublist">
+              <li>Suministro, montaje y retiro de cupones y bio-cupones</li>
+              <li>Análisis gravimétrico y microscopía confocal 3D</li>
+              <li>Evaluación de muestras físico-químicas y microbiológicas</li>
+            </ul>
+          </div>
+
+          <!-- Servicio 6 -->
+          <div class="service-card">
+            <div class="service-card-top">
+              <span class="tech-badge">FEM / CFD / ASME B31</span>
+              <div class="service-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
+              </div>
+            </div>
+            <h3 class="service-title">Ingeniería de Procesos &amp; Simulación</h3>
+            <p class="service-desc">
+              Modelado de procesos complejos en producción de gas y crudo, balances de masa/energía y análisis estructural por elementos finitos.
+            </p>
+            <ul class="service-sublist">
+              <li>Pipe Stress Analysis (flexibilidad y cargas mecánicas en tubería)</li>
+              <li>Simulación CFD para distribución de velocidad, erosión y mezclado</li>
+              <li>Modelos termodinámicos Peng-Robinson, SRK y NRTL</li>
+            </ul>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN DE ENTREGABLES TÉCNICOS & GARANTÍA -->
+    <section id="entregables" class="deliverables-section">
+      <div class="container">
+        <div class="deliverables-banner">
+          <div class="deliverables-info">
+            <span class="tech-badge safe">Garantía de Auditoría</span>
+            <h3>Entregables 100% Editables y Trazables</h3>
+            <p>
+              Entendemos que la ingeniería no termina en un documento estático. Todos nuestros proyectos se suministran con formatos abiertos, modelos nativos y memorias de cálculo validadas, listos para su integración en sistemas ERP y plataformas de mantenimiento de planta.
+            </p>
+            <a href="assets/docs/3EG-PORTAFOLIO_WEB.pdf" target="_blank" class="btn btn-primary">
+              Descargar Catálogo de Entregables (PDF)
+            </a>
+          </div>
+
+          <div class="deliverables-grid">
+            <div class="deliverable-item">
+              <h4>Modelos 3D &amp; Nubes</h4>
+              <p>Formatos CADWorx, Plant 3D, Navisworks (.NWD) y GLTF/GLB para integración web.</p>
+            </div>
+            <div class="deliverable-item">
+              <h4>Isométricos &amp; Planimetría</h4>
+              <p>Archivos DWG editables con listados de materiales (MTO) y especificaciones ASME.</p>
+            </div>
+            <div class="deliverable-item">
+              <h4>Memorias de Cálculo FFS</h4>
+              <p>Modelos matemáticos, factores de seguridad y planillas auditables API 579.</p>
+            </div>
+            <div class="deliverable-item">
+              <h4>Tableros &amp; Datos BI</h4>
+              <p>Modelos de datos estructurados para Power BI o conexión vía API a su SCADA.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FORMULARIO DE CAPTURA DE LEADS & CONTACTO TÉCNICO -->
+    <section id="contacto" class="contact-section">
+      <div class="container">
+        <div class="contact-layout">
+          
+          <div class="contact-direct">
+            <span class="tech-badge primary">Atención de Ingeniería</span>
+            <h2>Conversemos sobre sus Activos e Instalaciones</h2>
+            <p>
+              Ya sea que requiera agendar una demostración en vivo de nuestro <strong>Panel de Integridad y BI</strong>, solicitar una evaluación de aptitud para el servicio (API 579), o levantar un gemelo digital de su planta, nuestro equipo técnico está listo para asistirlo.
+            </p>
+
+            <div class="contact-methods">
+              <a href="https://wa.me/573057002124?text=Hola%203EG,%20solicito%20informaci%C3%B3n%20t%C3%A9cnica%20sobre%20sus%20servicios" target="_blank" class="contact-method-card" rel="noopener noreferrer">
+                <div class="method-icon whatsapp">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.711 2.598 2.664-.699c.971.53 1.761.815 2.796.815 3.18 0 5.767-2.587 5.768-5.766 0-3.18-2.587-5.767-5.768-5.767zm9.969 5.766c0 5.518-4.482 10-10 10-1.745 0-3.38-.45-4.814-1.238l-7.186 1.886 1.919-7.009c-.879-1.488-1.383-3.218-1.383-5.068 0-5.518 4.482-10 10-10 5.518 0 10 4.482 10 10z"/></svg>
+                </div>
+                <div class="method-info">
+                  <h4>WhatsApp de Ingeniería</h4>
+                  <span>+57 305 700 2124</span>
+                </div>
+              </a>
+
+              <a href="mailto:contacto@3eg.co" class="contact-method-card">
+                <div class="method-icon">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                </div>
+                <div class="method-info">
+                  <h4>Correo Electrónico</h4>
+                  <span>contacto@3eg.co</span>
+                </div>
+              </a>
+
+              <a href="https://www.linkedin.com/company/3-engineering-group-s-a-s-" target="_blank" class="contact-method-card" rel="noopener noreferrer">
+                <div class="method-icon">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 10.9v8.37H9.2V10.9H6.46M7.83 6.64c-.95 0-1.72.78-1.72 1.73s.77 1.73 1.72 1.73 1.72-.78 1.72-1.73-.77-1.73-1.72-1.73z"/></svg>
+                </div>
+                <div class="method-info">
+                  <h4>LinkedIn Corporativo</h4>
+                  <span>3 Engineering Group S.A.S.</span>
+                </div>
+              </a>
+            </div>
+          </div>
+
+          <!-- Tarjeta Formulario de Captura -->
+          <div class="contact-form-card">
+            <div class="form-header">
+              <h3>Solicitar Demostración o Cotización</h3>
+              <p>Complete sus datos técnicos para coordinar una reunión de trabajo o demostración de software.</p>
+            </div>
+
+            <div id="form-status-alert" class="form-status-alert"></div>
+
+            <form id="lead-contact-form">
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="contact-name">Nombre Completo *</label>
+                  <input type="text" id="contact-name" name="name" required placeholder="Ing. Juan Pérez">
+                </div>
+                <div class="form-group">
+                  <label for="contact-email">Correo Corporativo *</label>
+                  <input type="email" id="contact-email" name="email" required placeholder="juan.perez@empresa.com">
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="contact-company">Empresa / Planta Industrial</label>
+                  <input type="text" id="contact-company" name="company" placeholder="Ej. Refinería / Operadora">
+                </div>
+                <div class="form-group">
+                  <label for="contact-interest">Área de Interés Principal</label>
+                  <select id="contact-interest" name="interest">
+                    <option value="Demostración Panel de Integridad & BI">Demostración Panel de Integridad &amp; BI</option>
+                    <option value="Evaluación Fitness For Service API 579">Evaluación Fitness For Service (API 579)</option>
+                    <option value="Modelado 3D y Gemelos Digitales">Modelado 3D y Gemelos Digitales</option>
+                    <option value="Inspección Basada en Riesgo (RBI)">Inspección Basada en Riesgo (RBI)</option>
+                    <option value="Evaluaciones ICDA/ECDA y Corrosión">Evaluaciones ICDA/ECDA y Corrosión</option>
+                    <option value="Simulación FEM & CFD">Simulación FEM &amp; CFD</option>
+                    <option value="Inspección API 510/570/653">Inspección Certificada API 510/570/653</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="contact-message">Detalles del Proyecto o Consulta</label>
+                <textarea id="contact-message" name="message" placeholder="Describa brevemente los activos, mecanismo de daño, o alcance requerido..."></textarea>
+              </div>
+
+              <div class="form-submit-row">
+                <span class="form-note">Respuesta garantizada en menos de 24 horas hábiles.</span>
+                <button type="submit" class="btn btn-accent btn-lg">Enviar Solicitud</button>
+              </div>
+            </form>
+          </div>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER SOBRIO DE INGENIERÍA -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        
+        <div class="footer-col footer-brand">
+          <img src="assets/images/logo-3eg.svg" alt="3EG S.A.S." style="height: 36px; filter: brightness(0) invert(1);" onerror="this.src='assets/images/logo-3eg.png'">
+          <p>
+            <strong>3 Engineering Group S.A.S.</strong><br>
+            Soluciones integrales de ingeniería digital, evaluaciones de integridad mecánica, gemelos 3D y plataformas de Business Intelligence para la industria.
+          </p>
+          <span class="tech-badge" style="background: #1e293b; color: #94a3b8; border-color: #334155;">Colombia &amp; Latinoamérica</span>
+        </div>
+
+        <div class="footer-col">
+          <h4>Plataformas &amp; Demos</h4>
+          <ul class="footer-links">
+            <li><a href="#showcase">Panel de Integridad &amp; BI</a></li>
+            <li><a href="demo-3d.html" target="_blank">Visor 3D Interactivo (WebGL)</a></li>
+            <li><a href="assets/docs/3EG-PORTAFOLIO_WEB.pdf" target="_blank">Portafolio General (PDF)</a></li>
+            <li><a href="assets/docs/3EG-INGENIERIA_DIGITAL_WEB.pdf" target="_blank">Dossier Ingeniería Digital (PDF)</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Servicios Normativos</h4>
+          <ul class="footer-links">
+            <li><a href="#servicios">API 579-1 Fitness for Service</a></li>
+            <li><a href="#servicios">API 580/581 Inspección RBI</a></li>
+            <li><a href="#servicios">NACE ICDA / ECDA Corrosión</a></li>
+            <li><a href="#servicios">API 510, 570, 653 Inspección</a></li>
+            <li><a href="#servicios">Simulación FEM &amp; CFD</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Canales Directos</h4>
+          <ul class="footer-links">
+            <li><a href="mailto:contacto@3eg.co">contacto@3eg.co</a></li>
+            <li><a href="https://wa.me/573057002124" target="_blank" rel="noopener noreferrer">+57 305 700 2124</a></li>
+            <li><a href="https://www.linkedin.com/company/3-engineering-group-s-a-s-" target="_blank" rel="noopener noreferrer">LinkedIn Corporativo</a></li>
+            <li><a href="#contacto">Agendar Demostración</a></li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 3 Engineering Group S.A.S. (3EG). Todos los derechos reservados.</p>
+        <p>Cumplimiento de estándares API, ASME, NACE y regulaciones industriales vigentes.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" width="100%" height="100%">
+  <defs>
+    <linearGradient id="cadBg" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="100%" stop-color="#f1f5f9"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="700" rx="8" fill="url(#cadBg)" stroke="#cbd5e1" stroke-width="1.5"/>
+
+  <!-- Top bar / Title -->
+  <rect x="0" y="0" width="1200" height="52" rx="8" fill="#0f172a"/>
+  <rect x="0" y="44" width="1200" height="8" fill="#0f172a"/>
+  <circle cx="28" cy="26" r="6" fill="#ef4444"/>
+  <circle cx="48" cy="26" r="6" fill="#f59e0b"/>
+  <circle cx="68" cy="26" r="6" fill="#10b981"/>
+  <text x="100" y="31" fill="#f8fafc" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="14" font-weight="600" letter-spacing="0.5">3EG DIGITAL TWIN // DIGITALIZACIÓN INDUSTRIAL &amp; MODELADO 3D/4D/5D AS-BUILT</text>
+  <rect x="1000" y="14" width="170" height="24" rx="4" fill="#0284c7"/>
+  <text x="1085" y="30" text-anchor="middle" fill="#ffffff" font-family="monospace" font-size="11" font-weight="700">CADWORX / PLANT 3D</text>
+
+  <!-- Left Sidebar / Deliverables -->
+  <rect x="0" y="52" width="240" height="648" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="24" y="90" fill="#64748b" font-family="monospace" font-size="11" font-weight="700" letter-spacing="1">ENTREGABLES 100% EDITABLES</text>
+  
+  <rect x="14" y="105" width="212" height="36" rx="6" fill="#e0f2fe" stroke="#0284c7" stroke-width="1"/>
+  <text x="28" y="128" fill="#0369a1" font-family="-apple-system, sans-serif" font-size="13" font-weight="600"> Nubes de Puntos &amp; Láser Scan</text>
+
+  <rect x="14" y="150" width="212" height="36" rx="6" fill="#f8fafc" stroke="#f1f5f9" stroke-width="1"/>
+  <text x="28" y="173" fill="#475569" font-family="-apple-system, sans-serif" font-size="13"> Maqueta 3D Inteligente</text>
+
+  <rect x="14" y="195" width="212" height="36" rx="6" fill="#f8fafc" stroke="#f1f5f9" stroke-width="1"/>
+  <text x="28" y="218" fill="#475569" font-family="-apple-system, sans-serif" font-size="13"> Isométricos de Tubería</text>
+
+  <rect x="14" y="240" width="212" height="36" rx="6" fill="#f8fafc" stroke="#f1f5f9" stroke-width="1"/>
+  <text x="28" y="263" fill="#475569" font-family="-apple-system, sans-serif" font-size="13"> Planimetrías As-Built</text>
+
+  <rect x="14" y="285" width="212" height="36" rx="6" fill="#f8fafc" stroke="#f1f5f9" stroke-width="1"/>
+  <text x="28" y="308" fill="#475569" font-family="-apple-system, sans-serif" font-size="13"> Diagramas P&amp;ID / PFD</text>
+
+  <rect x="14" y="330" width="212" height="36" rx="6" fill="#f8fafc" stroke="#f1f5f9" stroke-width="1"/>
+  <text x="28" y="353" fill="#475569" font-family="-apple-system, sans-serif" font-size="13"> Listado de Materiales (MTO)</text>
+
+  <!-- Notice guide for user -->
+  <rect x="14" y="525" width="212" height="150" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-dasharray="3 3"/>
+  <text x="24" y="550" fill="#0f172a" font-family="monospace" font-size="11" font-weight="700">GUÍA DE CAPTURA:</text>
+  <text x="24" y="570" fill="#64748b" font-family="-apple-system, sans-serif" font-size="11">Sustituir por render 3D</text>
+  <text x="24" y="587" fill="#64748b" font-family="-apple-system, sans-serif" font-size="11">o captura de maqueta CAD</text>
+  <text x="24" y="604" fill="#64748b" font-family="-apple-system, sans-serif" font-size="11">(Navisworks, CADWorx, etc.)</text>
+  <text x="24" y="628" fill="#0284c7" font-family="monospace" font-size="10">Ratio: 16:9</text>
+  <text x="24" y="645" fill="#0284c7" font-family="monospace" font-size="10">Recomendado: 1200x700px</text>
+
+  <!-- Isometric Blueprint Canvas Graphic -->
+  <rect x="260" y="70" width="915" height="605" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+
+  <!-- Technical grid pattern -->
+  <g opacity="0.12">
+    <pattern id="isoGrid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 40 M 0 0 L 40 40" fill="none" stroke="#0284c7" stroke-width="0.8"/>
+    </pattern>
+    <rect x="260" y="70" width="915" height="605" fill="url(#isoGrid)"/>
+  </g>
+
+  <!-- 3D Isometric Piping & Tanks Sketch Representation -->
+  <g transform="translate(340, 110)">
+    <!-- Column/Tower Vessel 3D schematic -->
+    <ellipse cx="200" cy="120" rx="45" ry="18" fill="#e2e8f0" stroke="#0f172a" stroke-width="2"/>
+    <path d="M 155 120 L 155 380 A 45 18 0 0 0 245 380 L 245 120" fill="#f1f5f9" stroke="#0f172a" stroke-width="2"/>
+    <ellipse cx="200" cy="380" rx="45" ry="18" fill="none" stroke="#0f172a" stroke-width="2" stroke-dasharray="4 2"/>
+    
+    <!-- Nozzles and manholes -->
+    <ellipse cx="200" cy="180" rx="14" ry="24" fill="#cbd5e1" stroke="#0284c7" stroke-width="1.5"/>
+    <ellipse cx="200" cy="280" rx="14" ry="24" fill="#cbd5e1" stroke="#0284c7" stroke-width="1.5"/>
+    <line x1="245" y1="150" x2="310" y2="150" stroke="#0284c7" stroke-width="4"/>
+    <line x1="310" y1="150" x2="310" y2="350" stroke="#0284c7" stroke-width="4"/>
+    <line x1="310" y1="350" x2="480" y2="350" stroke="#0284c7" stroke-width="4"/>
+
+    <!-- Flanges and valves -->
+    <rect x="300" y="220" width="20" height="12" fill="#0f172a"/>
+    <polygon points="300,240 320,240 310,250" fill="#0284c7"/>
+    <polygon points="300,260 320,260 310,250" fill="#0284c7"/>
+    <line x1="310" y1="240" x2="310" y2="230" stroke="#0f172a" stroke-width="2"/>
+    <circle cx="310" cy="225" r="5" fill="#ef4444"/>
+
+    <!-- Heat Exchanger Shell & Tube 3D schematic -->
+    <g transform="translate(480, 290)">
+      <rect x="0" y="0" width="200" height="90" rx="45" fill="#f8fafc" stroke="#0f172a" stroke-width="2"/>
+      <ellipse cx="45" cy="45" rx="18" ry="45" fill="#e2e8f0" stroke="#0f172a" stroke-width="1.5"/>
+      <ellipse cx="155" cy="45" rx="18" ry="45" fill="#cbd5e1" stroke="#0284c7" stroke-width="1.5" stroke-dasharray="3 3"/>
+      <line x1="0" y1="45" x2="200" y2="45" stroke="#0284c7" stroke-width="1" stroke-dasharray="6 3"/>
+      <text x="100" y="49" text-anchor="middle" fill="#0f172a" font-family="monospace" font-size="12" font-weight="700">E-301 INTERCAMBIADOR</text>
+    </g>
+
+    <!-- Structural Steel Skids / Pipe Rack Frame -->
+    <line x1="100" y1="430" x2="750" y2="430" stroke="#64748b" stroke-width="3"/>
+    <line x1="100" y1="450" x2="750" y2="450" stroke="#64748b" stroke-width="3"/>
+    <line x1="100" y1="430" x2="100" y2="480" stroke="#64748b" stroke-width="3"/>
+    <line x1="250" y1="430" x2="250" y2="480" stroke="#64748b" stroke-width="3"/>
+    <line x1="450" y1="430" x2="450" y2="480" stroke="#64748b" stroke-width="3"/>
+    <line x1="650" y1="430" x2="650" y2="480" stroke="#64748b" stroke-width="3"/>
+
+    <!-- Callouts / Dimensions (Engineering Style) -->
+    <line x1="120" y1="120" x2="120" y2="380" stroke="#0284c7" stroke-width="1"/>
+    <line x1="110" y1="120" x2="130" y2="120" stroke="#0284c7" stroke-width="1"/>
+    <line x1="110" y1="380" x2="130" y2="380" stroke="#0284c7" stroke-width="1"/>
+    <text x="105" y="255" text-anchor="end" fill="#0284c7" font-family="monospace" font-size="11" font-weight="600">H = 12,450 mm</text>
+
+    <!-- Interactive 3D Callout badge -->
+    <rect x="420" y="30" width="310" height="95" rx="8" fill="#0f172a" opacity="0.95"/>
+    <text x="440" y="58" fill="#38bdf8" font-family="monospace" font-size="12" font-weight="700">GEMELO DIGITAL AS-BUILT // 3D/4D</text>
+    <text x="440" y="78" fill="#e2e8f0" font-family="-apple-system, sans-serif" font-size="11">Tolerancia dimensional sub-milimétrica</text>
+    <text x="440" y="96" fill="#e2e8f0" font-family="-apple-system, sans-serif" font-size="11">Planos de fabricación e isometrías automáticas</text>
+    <rect x="440" y="105" width="270" height="4" rx="2" fill="#0284c7"/>
+  </g>
+
+  <!-- Bottom CTA badge -->
+  <rect x="280" y="615" width="480" height="45" rx="6" fill="#f8fafc" stroke="#0284c7" stroke-width="1.5"/>
+  <text x="300" y="642" fill="#0f172a" font-family="-apple-system, sans-serif" font-size="13" font-weight="600">¿Deseas interactuar con el modelo 3D en tiempo real?</text>
+  <text x="640" y="642" fill="#0284c7" font-family="monospace" font-size="12" font-weight="700">[ABRIR VISOR 3D ↗]</text>
+</svg>
