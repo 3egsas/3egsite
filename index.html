@@ -502,29 +502,19 @@
             </p>
 
             <div class="contact-methods">
-              <a href="https://wa.me/573057002124?text=Hola%203EG,%20solicito%20informaci%C3%B3n%20t%C3%A9cnica%20sobre%20sus%20servicios" target="_blank" class="contact-method-card" rel="noopener noreferrer">
-                <div class="method-icon whatsapp">
-                  <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.711 2.598 2.664-.699c.971.53 1.761.815 2.796.815 3.18 0 5.767-2.587 5.768-5.766 0-3.18-2.587-5.767-5.768-5.767zm9.969 5.766c0 5.518-4.482 10-10 10-1.745 0-3.38-.45-4.814-1.238l-7.186 1.886 1.919-7.009c-.879-1.488-1.383-3.218-1.383-5.068 0-5.518 4.482-10 10-10 5.518 0 10 4.482 10 10z"/></svg>
-                </div>
-                <div class="method-info">
-                  <h4>WhatsApp de Ingeniería</h4>
-                  <span>+57 305 700 2124</span>
-                </div>
-              </a>
-
-              <a href="mailto:contacto@3eg.co" class="contact-method-card">
+              <a href="#contacto" class="contact-method-card" data-protected-email>
                 <div class="method-icon">
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
                 </div>
                 <div class="method-info">
                   <h4>Correo Electrónico</h4>
-                  <span>contacto@3eg.co</span>
+                  <span data-email-text>Correo corporativo (activar JS)</span>
                 </div>
               </a>
 
               <a href="https://www.linkedin.com/company/3-engineering-group-s-a-s-" target="_blank" class="contact-method-card" rel="noopener noreferrer">
                 <div class="method-icon">
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 10.9v8.37H9.2V10.9H6.46M7.83 6.64c-.95 0-1.72.78-1.72 1.73s.77 1.73 1.72 1.73 1.72-.78 1.72-1.73-.77-1.73-1.72-1.73z"/></svg>
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 10.9v8.37H9.2V10.9H6.46M7.83 6.64c-.95 0-1.72.78-1.72 1.73s.77 1.73 1.72 1.73 1.72-.78 1.72-1.73-.77-1.73-1.72-1.73z"/></svg>
                 </div>
                 <div class="method-info">
                   <h4>LinkedIn Corporativo</h4>
@@ -537,28 +527,36 @@
           <!-- Tarjeta Formulario de Captura -->
           <div class="contact-form-card">
             <div class="form-header">
-              <h3>Solicitar Demostración o Cotización</h3>
+              <h3 id="contact-form-heading">Solicitar Demostración o Cotización</h3>
               <p>Complete sus datos técnicos para coordinar una reunión de trabajo o demostración de software.</p>
             </div>
 
-            <div id="form-status-alert" class="form-status-alert"></div>
+            <div id="form-status-alert" class="form-status-alert" role="status" aria-live="polite"></div>
 
-            <form id="lead-contact-form">
+            <form id="lead-contact-form" method="POST" aria-labelledby="contact-form-heading">
+              <!-- Honeypot anti-bots: oculto a tecnologías de asistencia y usuarios reales -->
+              <div class="visually-hidden" aria-hidden="true">
+                <label for="contact-website">Sitio web (dejar vacío)</label>
+                <input type="text" id="contact-website" name="_honey" tabindex="-1" autocomplete="off">
+              </div>
+              <input type="hidden" name="_subject" value="Nueva solicitud técnica desde 3eg.co">
+              <input type="hidden" name="_template" value="table">
+
               <div class="form-row">
                 <div class="form-group">
-                  <label for="contact-name">Nombre Completo *</label>
-                  <input type="text" id="contact-name" name="name" required placeholder="Ing. Juan Pérez">
+                  <label for="contact-name">Nombre Completo <span aria-hidden="true">*</span></label>
+                  <input type="text" id="contact-name" name="name" required autocomplete="name" placeholder="Ing. Juan Pérez">
                 </div>
                 <div class="form-group">
-                  <label for="contact-email">Correo Corporativo *</label>
-                  <input type="email" id="contact-email" name="email" required placeholder="juan.perez@empresa.com">
+                  <label for="contact-email">Correo Corporativo <span aria-hidden="true">*</span></label>
+                  <input type="email" id="contact-email" name="email" required autocomplete="email" autocorrect="off" autocapitalize="none" spellcheck="false" placeholder="juan.perez@empresa.com">
                 </div>
               </div>
 
               <div class="form-row">
                 <div class="form-group">
                   <label for="contact-company">Empresa / Planta Industrial</label>
-                  <input type="text" id="contact-company" name="company" placeholder="Ej. Refinería / Operadora">
+                  <input type="text" id="contact-company" name="company" autocomplete="organization" placeholder="Ej. Refinería / Operadora">
                 </div>
                 <div class="form-group">
                   <label for="contact-interest">Área de Interés Principal</label>
@@ -580,8 +578,8 @@
               </div>
 
               <div class="form-submit-row">
-                <span class="form-note">Respuesta garantizada en menos de 24 horas hábiles.</span>
-                <button type="submit" class="btn btn-accent btn-lg">Enviar Solicitud</button>
+                <span class="form-note">Respuesta garantizada por correo en menos de 24 horas hábiles.</span>
+                <button type="submit" id="contact-submit-btn" class="btn btn-accent btn-lg">Enviar Solicitud</button>
               </div>
             </form>
           </div>
@@ -629,8 +627,7 @@
         <div class="footer-col">
           <h4>Canales Directos</h4>
           <ul class="footer-links">
-            <li><a href="mailto:contacto@3eg.co">contacto@3eg.co</a></li>
-            <li><a href="https://wa.me/573057002124" target="_blank" rel="noopener noreferrer">+57 305 700 2124</a></li>
+            <li><a href="#contacto" data-protected-email><span data-email-text>Correo Corporativo</span></a></li>
             <li><a href="https://www.linkedin.com/company/3-engineering-group-s-a-s-" target="_blank" rel="noopener noreferrer">LinkedIn Corporativo</a></li>
             <li><a href="#contacto">Agendar Demostración</a></li>
           </ul>
