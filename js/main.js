@@ -5,6 +5,7 @@
 
 document.addEventListener('DOMContentLoaded', () => {
   initShowcaseCarousel();
+  initProtectedEmails();
   initContactForm();
   initMobileMenu();
 });
@@ -80,51 +81,125 @@ function initShowcaseCarousel() {
 }
 
 /**
+ * Reconstruye el correo corporativo en tiempo de ejecución para evitar
+ * que bots recolectores (scrapers) extraigan la dirección del código fuente.
+ */
+function getCorporateEmail() {
+  const codes = [99, 111, 110, 116, 97, 99, 116, 111, 64, 51, 101, 103, 46, 99, 111];
+  return String.fromCharCode(...codes);
+}
+
+function initProtectedEmails() {
+  const email = getCorporateEmail();
+  document.querySelectorAll('[data-protected-email]').forEach((link) => {
+    link.setAttribute('href', `mailto:${email}`);
+    const label = link.querySelector('[data-email-text]');
+    if (label) {
+      label.textContent = email;
+    }
+  });
+}
+
+/**
  * Manejo del Formulario de Captura de Clientes & Contacto Técnico
  */
 function initContactForm() {
   const form = document.getElementById('lead-contact-form');
   const alertBox = document.getElementById('form-status-alert');
+  const submitBtn = document.getElementById('contact-submit-btn');
 
   if (!form) return;
 
-  form.addEventListener('submit', (e) => {
+  const loadedAt = Date.now();
+  const requiredInputs = form.querySelectorAll('[required]');
+
+  requiredInputs.forEach((input) => {
+    input.addEventListener('blur', () => {
+      if (input.value && !input.checkValidity()) {
+        input.setAttribute('aria-invalid', 'true');
+      }
+    });
+    input.addEventListener('input', () => {
+      if (input.checkValidity()) {
+        input.removeAttribute('aria-invalid');
+      }
+    });
+  });
+
+  form.addEventListener('submit', async (e) => {
     e.preventDefault();
 
-    const name = document.getElementById('contact-name')?.value.trim() || '';
-    const email = document.getElementById('contact-email')?.value.trim() || '';
-    const company = document.getElementById('contact-company')?.value.trim() || '';
-    const interest = document.getElementById('contact-interest')?.value || '';
-    const message = document.getElementById('contact-message')?.value.trim() || '';
-
-    if (!name || !email) {
-      alert('Por favor complete su nombre y correo corporativo.');
+    if (!form.checkValidity()) {
+      const firstInvalid = form.querySelector(':invalid');
+      if (firstInvalid) {
+        firstInvalid.setAttribute('aria-invalid', 'true');
+        firstInvalid.focus();
+      }
       return;
     }
 
-    // Mensaje estructurado para WhatsApp
-    const waText = encodeURIComponent(
-      `Hola equipo de 3EG,\n\n` +
-      `Me contacto desde la web oficial.\n` +
-      `*Nombre:* ${name}\n` +
-      `*Empresa:* ${company || 'No especificada'}\n` +
-      `*Correo:* ${email}\n` +
-      `*Interés:* ${interest}\n` +
-      `*Mensaje:* ${message || 'Solicito más información técnica.'}`
-    );
+    const formData = new FormData(form);
 
-    const waUrl = `https://wa.me/573057002124?text=${waText}`;
-
-    // Mostrar feedback visual
-    if (alertBox) {
-      alertBox.className = 'form-status-alert success';
-      alertBox.innerHTML = `
-        <strong>Solicitud recibida.</strong> Nos pondremos en contacto a la brevedad.<br>
-        También puede <a href="${waUrl}" target="_blank" rel="noopener noreferrer" style="color: #065f46; font-weight:700; text-decoration: underline;">iniciar chat directo en WhatsApp con estos datos aquí ↗</a>.
-      `;
+    // Filtro anti-bots: campo honeypot oculto o envío automatizado instantáneo (<1.5s)
+    if (formData.get('_honey') || Date.now() - loadedAt < 1500) {
+      form.reset();
+      return;
     }
 
-    form.reset();
+    const targetEmail = getCorporateEmail();
+    // ponytail: FormSubmit requiere 1 clic de activación en el primer envío real desde 3eg.co
+    const endpoint = `https://formsubmit.co/ajax/${encodeURIComponent(targetEmail)}`;
+
+    if (submitBtn) {
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Enviando...';
+    }
+
+    try {
+      const response = await fetch(endpoint, {
+        method: 'POST',
+        headers: { Accept: 'application/json' },
+        body: formData
+      });
+      const result = await response.json().catch(() => ({}));
+      const isSuccess = response.ok && result.success !== 'false' && result.success !== false;
+
+      if (!isSuccess) {
+        throw new Error(result.message || 'No se pudo completar el envío automático.');
+      }
+
+      if (alertBox) {
+        alertBox.className = 'form-status-alert success';
+        alertBox.textContent = 'Solicitud enviada correctamente. Nuestro equipo de ingeniería responderá a su correo corporativo en menos de 24 horas hábiles.';
+      }
+      form.reset();
+    } catch (err) {
+      if (alertBox) {
+        const subject = encodeURIComponent(`Solicitud técnica: ${formData.get('interest') || '3EG'}`);
+        const body = encodeURIComponent(
+          `Nombre: ${formData.get('name') || ''}\n` +
+          `Empresa: ${formData.get('company') || 'No especificada'}\n` +
+          `Correo: ${formData.get('email') || ''}\n` +
+          `Interés: ${formData.get('interest') || ''}\n\n` +
+          `${formData.get('message') || ''}`
+        );
+
+        alertBox.className = 'form-status-alert error';
+        alertBox.textContent = 'No fue posible conectar con el servidor de envíos en este momento. Puede ';
+        const fallbackLink = document.createElement('a');
+        fallbackLink.href = `mailto:${targetEmail}?subject=${subject}&body=${body}`;
+        fallbackLink.style.fontWeight = '700';
+        fallbackLink.style.textDecoration = 'underline';
+        fallbackLink.textContent = 'enviar su consulta directamente desde su cliente de correo aquí';
+        alertBox.appendChild(fallbackLink);
+        alertBox.appendChild(document.createTextNode('.'));
+      }
+    } finally {
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Enviar Solicitud';
+      }
+    }
   });
 }
 

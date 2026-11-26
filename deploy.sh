@@ -32,6 +32,7 @@ git checkout master
 # 3. Sincronizar archivos desde develop
 echo "==> Sincronizando archivos desde 'develop'..."
 git checkout develop -- index.html demo-3d.html css/ js/ assets/ CNAME .nojekyll GUIA_IMAGENES.md .gitignore deploy.sh
+git rm -f --ignore-unmatch _config.yml
 
 # 4. Limpiar tips y advertencias de desarrollo para la versión de producción
 echo "==> Retirando tips y recomendaciones de desarrollo en 'index.html'..."
